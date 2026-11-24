@@ -27,12 +27,17 @@ Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Expected result and actual failure: the expected results are for the first test to output a correct answer and the second test to check that calculattions can fail correctly
+- Before/fix commits: "58f4de623aa581eb91b3b4b34046e8b9275d6b0e" was the first commit however the ci did not work which i fixed in "c79e8c15bb64c55bc90ec964f605678cdcbbce2b" and then removed unneeded information in "0610aeb7c19a5988c8f6bf760e65d5cad087ab2e" "calculator/evidence/before-commit.txt
+- Failing/passing local runs: ./check.sh can be run to test the program "calculator/evidence/local-before.txt"
+- Failing/passing CI runs: "https://github.com/mrjon-103/calculator/actions/runs/45473173374/job/138726303604" "0610aeb7c19a5988c8f6bf760e65d5cad087ab2e" /evidence/ci-before.txt /evidence/ci-before.png 
+- CI diagnosis: both tests failed with the not implemented error
+ =========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_batch_correct - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_batch_on_error - NotImplementedError: Complete process_calculation for the coursework
+========================= 2 failed, 6 passed in 0.04s ==========================
+
+- Cause and implementation fix: I fully implemented the process_calculation function with all 3 errors
 
 ## 3. Repeatable checks and local hook
 
