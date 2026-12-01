@@ -10,7 +10,11 @@ def multiply(a, b):
 	return a * b
 
 def divide(a, b):
-	return a / b
+	if (a == 0) or (b ==  0):
+		return "DIVISION_BY_ZERO"
+	else:
+		return a / b
+	
 
 def CircleArea(r):
 	if r >= 0:

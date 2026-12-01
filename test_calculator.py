@@ -21,3 +21,6 @@ def test_negitive_addition():
 
 def test_circleArea():
 	assert CircleArea(-4) == "NaN"
+
+def test_zero_division():
+	assert divide(6, 0) == "DIVISION_BY_ZERO"
