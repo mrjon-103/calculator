@@ -26,7 +26,7 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
+- Requirement and retained test: R2, R7, R8 check.sh
 - Expected result and actual failure: the expected results are for the first test to output a correct answer and the second test to check that calculattions can fail correctly
 - Before/fix commits: "58f4de623aa581eb91b3b4b34046e8b9275d6b0e" was the first commit however the ci did not work which i fixed in "c79e8c15bb64c55bc90ec964f605678cdcbbce2b" and then removed unneeded information in "0610aeb7c19a5988c8f6bf760e65d5cad087ab2e" "calculator/evidence/before-commit.txt
 - Failing/passing local runs: ./check.sh can be run to test the program "calculator/evidence/local-before.txt"
