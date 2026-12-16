@@ -1,4 +1,4 @@
-from calculator import add, subtract, multiply, divide, CircleArea
+from calculator import add, subtract, multiply, divide, CircleArea, mod
 
 def test_add():
 	assert add(2, 3) == 5
@@ -12,6 +12,9 @@ def test_multiply():
 def test_subtract():
 	assert subtract(6, 3) == 3
 
+def test_mod():
+	assert mod(5, 2) == 1
+
 def test_negitive_addition():
 	a, b = -5, 2
 
@@ -24,3 +27,6 @@ def test_circleArea():
 
 def test_zero_division():
 	assert divide(6, 0) == "DIVISION_BY_ZERO"
+
+def test_not_number_entered():
+	assert add("", "3") == "INVALID NUMBER ENTERED"
