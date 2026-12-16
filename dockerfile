@@ -1,5 +1,6 @@
 FROM docker.io/library/python:3.11-slim
 WORKDIR /app
-COPY calculatpr.py .
+COPY calculator.py .
 COPY batch_calculator.py .
 COPY batch_runner .
+CMD ["python", "calculatorCon.py"]
