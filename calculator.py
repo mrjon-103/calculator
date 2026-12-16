@@ -16,7 +16,12 @@ def add(a, b):
 	testing = inputTests(a, b)
 
 	if testing == 0:
-		return a + b
+		result =  a + b
+			
+		if (result % 1) == 0:
+			return int(result)
+			
+		return result
 
 	else:
 		return testing
@@ -25,7 +30,12 @@ def subtract(a, b):
 	testing = inputTests(a, b)
 	
 	if testing == 0:
-		return a - b
+		result =  a - b
+		
+		if (result % 1) == 0:
+			return int(result)
+		
+		return result
 
 	else:
 		return testing
@@ -34,7 +44,12 @@ def multiply(a, b):
 	testing = inputTests(a, b)
 	
 	if testing == 0:
-		return a * b
+		result =  a * b
+				
+		if (result % 1) == 0:
+			return int(result)
+				
+		return result
 
 	else:
 		return testing
@@ -46,7 +61,12 @@ def divide(a, b):
 		if (a == 0) or (b ==  0):
 			return "DIVISION_BY_ZERO"
 		else:
-			return a / b
+			result =  a / b
+					
+			if (result % 1) == 0:
+				return int(result)
+					
+			return result
 
 	else:
 		return testing
@@ -56,9 +76,14 @@ def mod(a, b):
 		
 	if testing == 0:
 		if (a == 0) or (b ==  0):
-			return "DIVISION_BY_ZERO"
+			return "MOD_BY_ZERO"
 		else:
-			return a % b
+			result =  a % b
+
+			if (result % 1) == 0:
+				return int(result)
+
+			return result
 	
 	else:
 		return testing

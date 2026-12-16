@@ -13,8 +13,8 @@ def process_calculation(operation, a_text, b_text):
         result = ""
         error_code = ""
 
-        a = int(a_text)
-        b = int(b_text)
+        a = float(a_text)
+        b = float(b_text)
 
         match operation:
             case "add":
@@ -32,7 +32,7 @@ def process_calculation(operation, a_text, b_text):
                     error_code = "DIVISION_BY_ZERO"
 
                 else:
-                    result = str(subtract(a, b))
+                    result = str(divide(a, b))
 
             case _:
                 status = "ERROR"
