@@ -41,18 +41,84 @@ FAILED test_batch_calculator.py::test_batch_on_error - NotImplementedError: Comp
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: check.sh in root is used
+- Prerequisites and hook installation: read README.MD
+- Blocked commit attempt: === Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/joshc/calculator
+plugins: typeguard-4.4.4
+collected 11 items
+
+test_batch_calculator.py::test_batch_correct FAILED                      [  9%]
+test_batch_calculator.py::test_batch_on_error PASSED                     [ 18%]
+test_calculator.py::test_add PASSED                                      [ 27%]
+test_calculator.py::test_divide PASSED                                   [ 36%]
+test_calculator.py::test_multiply PASSED                                 [ 45%]
+test_calculator.py::test_subtract PASSED                                 [ 54%]
+test_calculator.py::test_mod PASSED                                      [ 63%]
+test_calculator.py::test_negitive_addition PASSED                        [ 72%]
+test_calculator.py::test_circleArea PASSED                               [ 81%]
+test_calculator.py::test_zero_division PASSED                            [ 90%]
+test_calculator.py::test_not_number_entered PASSED                       [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_batch_correct ______________________________
+
+    def test_batch_correct():
+>       assert process_calculation("subtract", "6", "3") == ("OK", "3", "")
+E       AssertionError: assert ('OK', '3.0', '') == ('OK', '3', '')
+E
+E         At index 1 diff: '3.0' != '3'
+E
+E         Full diff:
+E           (
+E               'OK',
+E         -     '3',...
+E
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_batch_calculator.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_batch_correct - AssertionError: assert ('OK', '3.0', '') == ('OK', '3', '')
+========================= 1 failed, 10 passed in 0.04s =========================
+Checks Have Not passed, commit cannot be made
+
+- Permitted commit after the fix: === Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/joshc/calculator
+plugins: typeguard-4.4.4
+collected 11 items
+
+test_batch_calculator.py::test_batch_correct PASSED                      [  9%]
+test_batch_calculator.py::test_batch_on_error PASSED                     [ 18%]
+test_calculator.py::test_add PASSED                                      [ 27%]
+test_calculator.py::test_divide PASSED                                   [ 36%]
+test_calculator.py::test_multiply PASSED                                 [ 45%]
+test_calculator.py::test_subtract PASSED                                 [ 54%]
+test_calculator.py::test_mod PASSED                                      [ 63%]
+test_calculator.py::test_negitive_addition PASSED                        [ 72%]
+test_calculator.py::test_circleArea PASSED                               [ 81%]
+test_calculator.py::test_zero_division PASSED                            [ 90%]
+test_calculator.py::test_not_number_entered PASSED                       [100%]
+
+============================== 11 passed in 0.01s ==============================
+QUALITY GATE PASSED
+Commit Made
+
+Hash : 607271dce8c6b2c2892784f5ca1aa2388be4b8aa
+
+- Hook limitations and independent CI checks: the hook can be turned off where as the CI checks cannot
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: in evidence/
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
