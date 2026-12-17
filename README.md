@@ -2,15 +2,18 @@
 A Python 3 calculator used from the Terminal, built step by step in SCCM4910.
 ## What it will do
 
-## How to test
-1. use the SCCM4910 environment 
-	source /opt/python-venv/sccm-4910/bin/activate
+Add, subtract, multiply and divide two numbers; display the result.
 
-2. run ./check.sh all confirm all 5 test cases are passed
+## How to test
+1. use the Pytest environment 
+
+2. run ./check.sh all confirm all test cases are passed
 
 3. run echo $? to check exit code is 0
 
-Add, subtract, multiply and divide two numbers; display the result.
+this test is used in both the CI pipeline and local tests,
+local tests are run in the pre-commit git hook
+
 ## How to run it
 
 1. run: ./run.sh

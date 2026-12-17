@@ -1,0 +1,16 @@
+__pycache__/
+.idea/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+.vscode/
+.github/
+evidence/
+README.md
+REQUIREMENTS.md
+EVIDENCE.md
+requirements-dev.txt
+check.sh
+run.sh
+

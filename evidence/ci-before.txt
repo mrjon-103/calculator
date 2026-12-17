@@ -1,0 +1,279 @@
+﻿2026-11-24T19:43:15.0124973Z Current runner version: '2.338.2'
+2026-11-24T19:43:15.0150762Z ##[group]Runner Image Provisioner
+2026-11-24T19:43:15.0151939Z Hosted Compute Agent
+2026-11-24T19:43:15.0152595Z Version: 20261111.635
+2026-11-24T19:43:15.0153350Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-24T19:43:15.0154131Z Build Date: 2026-11-11T01:49:01Z
+2026-11-24T19:43:15.0154849Z Worker ID: {e1bd72b9-e2ba-4e3e-91bc-229064301805}
+2026-11-24T19:43:15.0155670Z Region: eastus
+2026-11-24T19:43:15.0156242Z Cloud: Azure
+2026-11-24T19:43:15.0156865Z ##[endgroup]
+2026-11-24T19:43:15.0158457Z ##[group]Operating System
+2026-11-24T19:43:15.0159499Z Ubuntu
+2026-11-24T19:43:15.0160149Z 26.04.1
+2026-11-24T19:43:15.0160743Z LTS
+2026-11-24T19:43:15.0161361Z ##[endgroup]
+2026-11-24T19:43:15.0161940Z ##[group]Runner Image
+2026-11-24T19:43:15.0162546Z Image: ubuntu-26.04
+2026-11-24T19:43:15.0163207Z Version: 20261116.202.1
+2026-11-24T19:43:15.0164532Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-24T19:43:15.0166355Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+2026-11-24T19:43:15.0167452Z ##[endgroup]
+2026-11-24T19:43:15.0169001Z ##[group]GITHUB_TOKEN Permissions
+2026-11-24T19:43:15.0171879Z Contents: read
+2026-11-24T19:43:15.0172559Z Metadata: read
+2026-11-24T19:43:15.0173161Z ##[endgroup]
+2026-11-24T19:43:15.0175452Z Secret source: Actions
+2026-11-24T19:43:15.0176429Z Cache mode: write
+2026-11-24T19:43:15.0177275Z Prepare workflow directory
+2026-11-24T19:43:15.0506069Z Prepare all required actions
+2026-11-24T19:43:15.0554277Z Getting action download info
+2026-11-24T19:43:15.2379667Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-24T19:43:15.3403405Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-24T19:43:15.5062303Z Complete job name: tests
+2026-11-24T19:43:15.6112102Z ##[group]Run actions/checkout@v7
+2026-11-24T19:43:15.6113253Z with:
+2026-11-24T19:43:15.6113881Z   repository: mrjon-103/calculator
+2026-11-24T19:43:15.6118583Z   token: ***
+2026-11-24T19:43:15.6119385Z   ssh-strict: true
+2026-11-24T19:43:15.6119894Z   ssh-user: git
+2026-11-24T19:43:15.6120538Z   persist-credentials: true
+2026-11-24T19:43:15.6121386Z   clean: true
+2026-11-24T19:43:15.6122100Z   sparse-checkout-cone-mode: true
+2026-11-24T19:43:15.6122704Z   fetch-depth: 1
+2026-11-24T19:43:15.6123279Z   fetch-tags: false
+2026-11-24T19:43:15.6123908Z   show-progress: true
+2026-11-24T19:43:15.6124383Z   lfs: false
+2026-11-24T19:43:15.6124995Z   submodules: false
+2026-11-24T19:43:15.6125460Z   set-safe-directory: true
+2026-11-24T19:43:15.6126080Z   allow-unsafe-pr-checkout: false
+2026-11-24T19:43:15.6127010Z ##[endgroup]
+2026-11-24T19:43:15.9499077Z Syncing repository: mrjon-103/calculator
+2026-11-24T19:43:15.9501414Z ##[group]Getting Git version info
+2026-11-24T19:43:15.9502885Z Working directory is '/home/runner/work/calculator/calculator'
+2026-11-24T19:43:15.9504174Z [command]/usr/bin/git version
+2026-11-24T19:43:15.9515519Z git version 2.56.1
+2026-11-24T19:43:15.9539109Z ##[endgroup]
+2026-11-24T19:43:15.9550960Z Temporarily overriding HOME='/home/runner/work/_temp/3f721b06-9732-42ff-934b-c779526deb10' before making global git config changes
+2026-11-24T19:43:15.9552828Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-24T19:43:15.9555350Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/calculator/calculator
+2026-11-24T19:43:15.9633849Z Deleting the contents of '/home/runner/work/calculator/calculator'
+2026-11-24T19:43:15.9637098Z ##[group]Determining repository object format
+2026-11-24T19:43:15.9639992Z ##[endgroup]
+2026-11-24T19:43:15.9641321Z ##[group]Initializing the repository
+2026-11-24T19:43:15.9643073Z [command]/usr/bin/git init /home/runner/work/calculator/calculator
+2026-11-24T19:43:15.9785676Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-24T19:43:15.9788985Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-24T19:43:15.9791334Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-24T19:43:15.9793355Z hint: call:
+2026-11-24T19:43:15.9794580Z hint:
+2026-11-24T19:43:15.9795928Z hint: 	git config --global init.defaultBranch <name>
+2026-11-24T19:43:15.9797602Z hint:
+2026-11-24T19:43:15.9799439Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-24T19:43:15.9801781Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-24T19:43:15.9803699Z hint:
+2026-11-24T19:43:15.9804971Z hint: 	git branch -m <name>
+2026-11-24T19:43:15.9806273Z hint:
+2026-11-24T19:43:15.9808082Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-24T19:43:15.9811885Z Initialized empty Git repository in /home/runner/work/calculator/calculator/.git/
+2026-11-24T19:43:15.9822387Z [command]/usr/bin/git remote add origin https://github.com/mrjon-103/calculator
+2026-11-24T19:43:15.9898937Z ##[endgroup]
+2026-11-24T19:43:15.9900614Z ##[group]Disabling automatic garbage collection
+2026-11-24T19:43:15.9902799Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-24T19:43:15.9950674Z ##[endgroup]
+2026-11-24T19:43:15.9952573Z ##[group]Setting up auth
+2026-11-24T19:43:15.9954108Z Removing SSH command configuration
+2026-11-24T19:43:15.9956434Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-24T19:43:15.9995808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-24T19:43:16.0615667Z Removing HTTP extra header
+2026-11-24T19:43:16.0630332Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-24T19:43:16.0661661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-24T19:43:16.0958299Z Removing includeIf entries pointing to credentials config files
+2026-11-24T19:43:16.0960842Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-24T19:43:16.1004010Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-24T19:43:16.1303695Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-24T19:43:16.1346199Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/calculator/calculator/.git.path /home/runner/work/_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:16.1377442Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/calculator/calculator/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:16.1412804Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:16.1446737Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:16.1478407Z ##[endgroup]
+2026-11-24T19:43:16.1480366Z ##[group]Fetching the repository
+2026-11-24T19:43:16.1487548Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0610aeb7c19a5988c8f6bf760e65d5cad087ab2e:refs/remotes/origin/coursework
+2026-11-24T19:43:16.3435042Z From https://github.com/mrjon-103/calculator
+2026-11-24T19:43:16.3437281Z  * [new ref]         0610aeb7c19a5988c8f6bf760e65d5cad087ab2e -> origin/coursework
+2026-11-24T19:43:16.3447403Z [command]/usr/bin/git branch --list --remote origin/coursework
+2026-11-24T19:43:16.3475597Z   origin/coursework
+2026-11-24T19:43:16.3485759Z [command]/usr/bin/git rev-parse refs/remotes/origin/coursework
+2026-11-24T19:43:16.3511882Z 0610aeb7c19a5988c8f6bf760e65d5cad087ab2e
+2026-11-24T19:43:16.3519215Z ##[endgroup]
+2026-11-24T19:43:16.3521008Z ##[group]Determining the checkout info
+2026-11-24T19:43:16.3523852Z ##[endgroup]
+2026-11-24T19:43:16.3524846Z [command]/usr/bin/git sparse-checkout disable
+2026-11-24T19:43:16.3584318Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-24T19:43:16.3621494Z ##[group]Checking out the ref
+2026-11-24T19:43:16.3627708Z [command]/usr/bin/git checkout --progress --force -B coursework refs/remotes/origin/coursework
+2026-11-24T19:43:16.3706077Z Switched to a new branch 'coursework'
+2026-11-24T19:43:16.3712897Z branch 'coursework' set up to track 'origin/coursework'.
+2026-11-24T19:43:16.3719119Z ##[endgroup]
+2026-11-24T19:43:16.3766179Z [command]/usr/bin/git log -1 --format=%H
+2026-11-24T19:43:16.3793105Z 0610aeb7c19a5988c8f6bf760e65d5cad087ab2e
+2026-11-24T19:43:16.4184568Z ##[group]Run actions/setup-python@v7
+2026-11-24T19:43:16.4185662Z with:
+2026-11-24T19:43:16.4186406Z   python-version: 3.11
+2026-11-24T19:43:16.4187289Z   check-latest: false
+2026-11-24T19:43:16.4196828Z   token: ***
+2026-11-24T19:43:16.4198064Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-24T19:43:16.4199721Z   update-environment: true
+2026-11-24T19:43:16.4200661Z   allow-prereleases: false
+2026-11-24T19:43:16.4201581Z   freethreaded: false
+2026-11-24T19:43:16.4202402Z ##[endgroup]
+2026-11-24T19:43:16.5382322Z ##[group]Installed versions
+2026-11-24T19:43:16.5504356Z Successfully set up CPython (3.11.18)
+2026-11-24T19:43:16.5506572Z ##[endgroup]
+2026-11-24T19:43:16.5815765Z ##[group]Run python -m pip install -r requirements-dev.txt
+2026-11-24T19:43:16.5817427Z [36;1mpython -m pip install -r requirements-dev.txt[0m
+2026-11-24T19:43:16.5882327Z shell: /usr/bin/bash -e {0}
+2026-11-24T19:43:16.5883273Z env:
+2026-11-24T19:43:16.5884229Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:16.5885904Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-24T19:43:16.5887575Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:16.5889357Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:16.5890867Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:16.5892372Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-24T19:43:16.5893615Z ##[endgroup]
+2026-11-24T19:43:17.4540495Z Collecting pytest (from -r requirements-dev.txt (line 1))
+2026-11-24T19:43:17.4959163Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-24T19:43:17.5082308Z Collecting iniconfig>=2 (from pytest->-r requirements-dev.txt (line 1))
+2026-11-24T19:43:17.5184671Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-24T19:43:17.5322943Z Collecting packaging>=24 (from pytest->-r requirements-dev.txt (line 1))
+2026-11-24T19:43:17.5420393Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-24T19:43:17.5635499Z Collecting pluggy<2,>=1.6 (from pytest->-r requirements-dev.txt (line 1))
+2026-11-24T19:43:17.5740255Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-24T19:43:17.5957876Z Collecting pygments>=2.15 (from pytest->-r requirements-dev.txt (line 1))
+2026-11-24T19:43:17.6064939Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-24T19:43:17.6210394Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-24T19:43:17.6576102Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-24T19:43:17.6690155Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-24T19:43:17.6816919Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-24T19:43:17.6936958Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-24T19:43:17.7238915Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 78.9 MB/s  0:00:00
+2026-11-24T19:43:17.7979060Z Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+2026-11-24T19:43:18.7950536Z 
+2026-11-24T19:43:18.7961389Z Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+2026-11-24T19:43:18.8495942Z ##[group]Run python -m pytest -v
+2026-11-24T19:43:18.8496378Z [36;1mpython -m pytest -v[0m
+2026-11-24T19:43:18.8531850Z shell: /usr/bin/bash -e {0}
+2026-11-24T19:43:18.8532168Z env:
+2026-11-24T19:43:18.8532514Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:18.8533089Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-24T19:43:18.8533656Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:18.8534170Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:18.8534678Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-24T19:43:18.8535209Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-24T19:43:18.8535641Z ##[endgroup]
+2026-11-24T19:43:19.2778857Z ============================= test session starts ==============================
+2026-11-24T19:43:19.2780395Z platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+2026-11-24T19:43:19.2781599Z cachedir: .pytest_cache
+2026-11-24T19:43:19.2782201Z rootdir: /home/runner/work/calculator/calculator
+2026-11-24T19:43:19.2900309Z collecting ... collected 8 items
+2026-11-24T19:43:19.2900773Z 
+2026-11-24T19:43:19.3064516Z test_batch_calculator.py::test_batch_correct FAILED                      [ 12%]
+2026-11-24T19:43:19.3082746Z test_batch_calculator.py::test_batch_on_error FAILED                     [ 25%]
+2026-11-24T19:43:19.3088854Z test_calculator.py::test_add PASSED                                      [ 37%]
+2026-11-24T19:43:19.3094539Z test_calculator.py::test_divide PASSED                                   [ 50%]
+2026-11-24T19:43:19.3100295Z test_calculator.py::test_multiply PASSED                                 [ 62%]
+2026-11-24T19:43:19.3105538Z test_calculator.py::test_subtract PASSED                                 [ 75%]
+2026-11-24T19:43:19.3111245Z test_calculator.py::test_negitive_addition PASSED                        [ 87%]
+2026-11-24T19:43:19.3245145Z test_calculator.py::test_circleArea PASSED                               [100%]
+2026-11-24T19:43:19.3246188Z 
+2026-11-24T19:43:19.3246549Z =================================== FAILURES ===================================
+2026-11-24T19:43:19.3247643Z ______________________________ test_batch_correct ______________________________
+2026-11-24T19:43:19.3248366Z 
+2026-11-24T19:43:19.3248777Z     def test_batch_correct():
+2026-11-24T19:43:19.3249575Z >       assert process_calculation("subtract", "6", "3") == 3
+2026-11-24T19:43:19.3250460Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-24T19:43:19.3250868Z 
+2026-11-24T19:43:19.3251037Z test_batch_calculator.py:5: 
+2026-11-24T19:43:19.3251518Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-24T19:43:19.3251904Z 
+2026-11-24T19:43:19.3252112Z operation = 'subtract', a_text = '6', b_text = '3'
+2026-11-24T19:43:19.3252463Z 
+2026-11-24T19:43:19.3252764Z     def process_calculation(operation, a_text, b_text):
+2026-11-24T19:43:19.3253373Z         """Return (status, result, error_code) for one calculation.
+2026-11-24T19:43:19.3253892Z     
+2026-11-24T19:43:19.3254400Z         Inputs are strings. Trim whitespace and use the four imported lab functions.
+2026-11-24T19:43:19.3255081Z         Success: ("OK", numeric_result, "").
+2026-11-24T19:43:19.3255695Z         The error_code is empty on success because there is no error to report.
+2026-11-24T19:43:19.3256313Z         Error: ("ERROR", "", error_code).
+2026-11-24T19:43:19.3256719Z     
+2026-11-24T19:43:19.3257207Z         Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+2026-11-24T19:43:19.3258321Z         See the brief for the full contract. You may add small helper functions.
+2026-11-24T19:43:19.3259173Z         """
+2026-11-24T19:43:19.3259546Z >       raise NotImplementedError("Complete process_calculation for the coursework")
+2026-11-24T19:43:19.3260379Z E       NotImplementedError: Complete process_calculation for the coursework
+2026-11-24T19:43:19.3260776Z 
+2026-11-24T19:43:19.3260915Z batch_calculator.py:21: NotImplementedError
+2026-11-24T19:43:19.3261325Z _____________________________ test_batch_on_error ______________________________
+2026-11-24T19:43:19.3261628Z 
+2026-11-24T19:43:19.3261733Z     def test_batch_on_error():
+2026-11-24T19:43:19.3262180Z >       assert process_calculation("divisio", "6", "2") == ("ERROR", "", "UNKNOWN_OPERATION")
+2026-11-24T19:43:19.3262676Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-24T19:43:19.3262894Z 
+2026-11-24T19:43:19.3263009Z test_batch_calculator.py:8: 
+2026-11-24T19:43:19.3263335Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-24T19:43:19.3263608Z 
+2026-11-24T19:43:19.3263747Z operation = 'divisio', a_text = '6', b_text = '2'
+2026-11-24T19:43:19.3263982Z 
+2026-11-24T19:43:19.3264140Z     def process_calculation(operation, a_text, b_text):
+2026-11-24T19:43:19.3264566Z         """Return (status, result, error_code) for one calculation.
+2026-11-24T19:43:19.3264926Z     
+2026-11-24T19:43:19.3265273Z         Inputs are strings. Trim whitespace and use the four imported lab functions.
+2026-11-24T19:43:19.3265734Z         Success: ("OK", numeric_result, "").
+2026-11-24T19:43:19.3266159Z         The error_code is empty on success because there is no error to report.
+2026-11-24T19:43:19.3266598Z         Error: ("ERROR", "", error_code).
+2026-11-24T19:43:19.3266880Z     
+2026-11-24T19:43:19.3267215Z         Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+2026-11-24T19:43:19.3267769Z         See the brief for the full contract. You may add small helper functions.
+2026-11-24T19:43:19.3268192Z         """
+2026-11-24T19:43:19.3268575Z >       raise NotImplementedError("Complete process_calculation for the coursework")
+2026-11-24T19:43:19.3269542Z E       NotImplementedError: Complete process_calculation for the coursework
+2026-11-24T19:43:19.3269878Z 
+2026-11-24T19:43:19.3270012Z batch_calculator.py:21: NotImplementedError
+2026-11-24T19:43:19.3270382Z =========================== short test summary info ============================
+2026-11-24T19:43:19.3271059Z FAILED test_batch_calculator.py::test_batch_correct - NotImplementedError: Complete process_calculation for the coursework
+2026-11-24T19:43:19.3271999Z FAILED test_batch_calculator.py::test_batch_on_error - NotImplementedError: Complete process_calculation for the coursework
+2026-11-24T19:43:19.3272681Z ========================= 2 failed, 6 passed in 0.04s ==========================
+2026-11-24T19:43:19.3445058Z ##[error]Process completed with exit code 1.
+2026-11-24T19:43:19.3598429Z Post job cleanup.
+2026-11-24T19:43:19.4510990Z [command]/usr/bin/git version
+2026-11-24T19:43:19.4588947Z git version 2.56.1
+2026-11-24T19:43:19.4611408Z Temporarily overriding HOME='/home/runner/work/_temp/574b1f04-cba0-4ea3-9806-8acc5c13c6ff' before making global git config changes
+2026-11-24T19:43:19.4612662Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-24T19:43:19.4619349Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/calculator/calculator
+2026-11-24T19:43:19.4663173Z Removing SSH command configuration
+2026-11-24T19:43:19.4670160Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-24T19:43:19.4732155Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-24T19:43:19.5086378Z Removing HTTP extra header
+2026-11-24T19:43:19.5093077Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-24T19:43:19.5134571Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-24T19:43:19.5442708Z Removing includeIf entries pointing to credentials config files
+2026-11-24T19:43:19.5450372Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-24T19:43:19.5478821Z includeif.gitdir:/home/runner/work/calculator/calculator/.git.path
+2026-11-24T19:43:19.5479855Z includeif.gitdir:/home/runner/work/calculator/calculator/.git/worktrees/*.path
+2026-11-24T19:43:19.5480459Z includeif.gitdir:/github/workspace/.git.path
+2026-11-24T19:43:19.5480950Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-24T19:43:19.5487874Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/calculator/calculator/.git.path
+2026-11-24T19:43:19.5512901Z /home/runner/work/_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:19.5523949Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/calculator/calculator/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-74fe5df1\-1501\-406c\-8d54\-53ae613f61f3\.config
+2026-11-24T19:43:19.5563996Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/calculator/calculator/.git/worktrees/*.path
+2026-11-24T19:43:19.5591397Z /home/runner/work/_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:19.5605508Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/calculator/calculator/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-74fe5df1\-1501\-406c\-8d54\-53ae613f61f3\.config
+2026-11-24T19:43:19.5638324Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-24T19:43:19.5665244Z /github/runner_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:19.5673578Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-74fe5df1\-1501\-406c\-8d54\-53ae613f61f3\.config
+2026-11-24T19:43:19.5709880Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-24T19:43:19.5732912Z /github/runner_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config
+2026-11-24T19:43:19.5741204Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-74fe5df1\-1501\-406c\-8d54\-53ae613f61f3\.config
+2026-11-24T19:43:19.5775821Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-24T19:43:19.6055697Z Removing credentials config '/home/runner/work/_temp/git-credentials-74fe5df1-1501-406c-8d54-53ae613f61f3.config'
+2026-11-24T19:43:19.6225337Z Cleaning up orphan processes

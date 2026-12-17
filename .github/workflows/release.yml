@@ -1,15 +1,23 @@
 name: Automated Release
+
 on:
- push:
-  tags:
-   - 'v.*'
+  push:
+    tags:
+      - 'v.*'
 permissions:
- contents: write
+  contents: write
+
 jobs:
- release:
-  runs-on: ubuntu-latest
-  steps:
-   - name: Publish Github Release
-     uses: spftprops/action-gh-release@v2
-     with:
-      generate_release_notes: true
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Check Podman version
+        run: podman --version
+      - name: Run the tests
+        run: ./smokeTests

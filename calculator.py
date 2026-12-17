@@ -1,16 +1,93 @@
-# SCCM4910 lab project - a four-operation calculator
+# SCCM4910 lab project
+
+def inputTests(a, b):
+	if (type(a) in (float, int)) and (type(b) in (float, int)):
+		if (a == "") or (b == ""):
+			return "INVALID NUMBER ENTERED"
+
+		else:
+			return 0
+	else:
+		return "INVALID NUMBER ENTERED"
+
+
 
 def add(a, b):
-	return a + b
+	testing = inputTests(a, b)
+
+	if testing == 0:
+		result =  a + b
+			
+		if (result % 1) == 0:
+			return int(result)
+			
+		return result
+
+	else:
+		return testing
 
 def subtract(a, b):
-	return a - b
+	testing = inputTests(a, b)
+	
+	if testing == 0:
+		result =  a - b
+		
+		if (result % 1) == 0:
+			return int(result)
+		
+		return result
+
+	else:
+		return testing
 
 def multiply(a, b):
-	return a * b
+	testing = inputTests(a, b)
+	
+	if testing == 0:
+		result =  a * b
+				
+		if (result % 1) == 0:
+			return int(result)
+				
+		return result
+
+	else:
+		return testing
 
 def divide(a, b):
-	return a / b
+	testing = inputTests(a, b)
+	
+	if testing == 0:
+		if (a == 0) or (b ==  0):
+			return "DIVISION_BY_ZERO"
+		else:
+			result =  a / b
+					
+			if (result % 1) == 0:
+				return int(result)
+					
+			return result
+
+	else:
+		return testing
+
+def mod(a, b):
+	testing = inputTests(a, b)
+		
+	if testing == 0:
+		if (a == 0) or (b ==  0):
+			return "MOD_BY_ZERO"
+		else:
+			result =  a % b
+
+			if (result % 1) == 0:
+				return int(result)
+
+			return result
+	
+	else:
+		return testing
+
 
 def CircleArea(r):
 	if r >= 0:
