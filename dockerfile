@@ -3,4 +3,5 @@ WORKDIR /app
 COPY calculator.py .
 COPY batch_calculator.py .
 COPY batch_runner.py .
-CMD ["python", "calculatorCon.py"]
+COPY data/normal.csv .
+CMD ["python", "batch_runner.py"]
