@@ -1,0 +1,23 @@
+name: Automated Release
+
+on:
+  push:
+    tags:
+      - 'v.*'
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Check Podman version
+        run: podman --version
+      - name: Run the tests
+        run: ./smokeTests
