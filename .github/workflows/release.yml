@@ -9,8 +9,9 @@ jobs:
  release:
   runs-on: ubuntu-latest
   steps:
-   - name: run smoketest
+   - name: checkout for smoketest
      uses: actions/checkout@v2
+   - name: run test
      run: bash smokeTest.sh
    
    - name: Publish Github Release
