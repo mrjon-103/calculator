@@ -40,13 +40,24 @@ jobs:
         env: 
           RELEASE_COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: |
-          podman build\
-            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"\
-            --label "org.opencontainers.image.version=$VERIOSN"\
-            --label "org.opencontainers.image.revision=$RELEASE_COMMIT"\
-            --tag "$IMAGE"
+          podman build \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$VERSIOAN" \
+            --label "org.opencontainers.image.revision=$RELEASE_COMMIT" \
+            --tag "$IMAGE" .
 
       - name: Save image and checksum
         run: |
           podman save --format docker-archive --output calculator-image.tar "$IMAGE"
           sha256sum calculator-source.zip calculator-image.tar > SHA256SUMS
+
+      - name: Add docker to release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.VERSION }}
+          files: |
+            calculator-source.zip
+            calculator-image.tar
+            SHA256SUMS
+          preserve_order: true
+          fail_on_unmatched_files: true
