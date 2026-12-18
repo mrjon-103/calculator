@@ -34,6 +34,11 @@ def process_calculation(operation, a_text, b_text):
                 else:
                     result = str(divide(a, b))
 
+                    if result == "DIVISION_BY_ZERO":
+                        status = "ERROR"
+                        error_code = result
+                        result = ""
+
             case _:
                 status = "ERROR"
                 error_code = "UNKNOWN_OPERATION"
