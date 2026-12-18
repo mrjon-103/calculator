@@ -9,6 +9,10 @@ jobs:
  release:
   runs-on: ubuntu-latest
   steps:
+   - name: run smoketest
+     uses: actions/checkout@v2
+     run: bash smokeTest.sh
+   
    - name: Publish Github Release
      uses: softprops/action-gh-release@v2
      with:
