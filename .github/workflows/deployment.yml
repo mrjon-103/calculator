@@ -4,7 +4,7 @@ on:
     workflows: ["Automated Release"]
     types: [completed]
 
-permimssions:
+permissions:
   contents: write
 
 jobs:
