@@ -1,10 +1,10 @@
 name: Create Docker For Release
 on:
   workflow_run:
-    workflows:["Automated Release"]
-    types:[completed]
+    workflows: ["Automated Release"]
+    types: [completed]
 
-persimssions:
+permissions:
   contents: write
 
 jobs:
@@ -12,42 +12,41 @@ jobs:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
 
-  runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the released commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow-run.head_sha }}
+          persist-credential: false
 
-  steps:
-    - name: Check out the released commit
-      uses: actions/checkout@v6
-      with:
-        ref: ${{ github.event.workflow-run.head_sha }}
-        persist-credential: false
-
-    - name: Validate the release version
-      env:
-        RELEASE_VERSION: ${{ github.events.workflow_run.head_branch }}
-      run: |
-        if [[ ! "$RELEASE_VERSION" =~ ^v\.[0-9]+\.[0-9]+$]]; then
-          echo "Expected a version such as v.1.0.0; got: $RELEASE_VERSION"
-          exit 1
-        fi
-      REPO_ID="$(printf'%s' "${GITHUB_REPOSITORY,,}" | sha256sum | cut -c1-12)"  
-      echo "VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
-      echo "IMAGE=localhost/calculator-$REPO_ID:$RELEASE_VERSION" >> "$GITHUB_ENV"
+      - name: Validate the release version
+        env:
+          RELEASE_VERSION: ${{ github.events.workflow_run.head_branch }}
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^v\.[0-9]+\.[0-9]+$]]; then
+            echo "Expected a version such as v.1.0.0; got: $RELEASE_VERSION"
+            exit 1
+          fi
+          REPO_ID="$(printf '%s' "${GITHUB_REPOSITORY,,}" | sha256sum | cut -c1-12)"  
+          echo "VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
+          echo "IMAGE=localhost/calculator-$REPO_ID:$RELEASE_VERSION" >> "$GITHUB_ENV"
     
-    - name: CREATE source archive
-      run: git archive --format=zip --output=calculator-source.zip HEAD
+      - name: CREATE source archive
+        run: git archive --format=zip --output=calculator-source.zip HEAD
 
-    - name: build podman image
-      env: 
-        RELEASE_COMMIT: ${{ github.event.workflow_run.head_sha }}
-      run: |
-        podman build\
-          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"\
-          --label "org.opencontainers.image.version=$VERIOSN"\
-          --label "org.opencontainers.image.revision=$RELEASE_COMMIT"\
-          --tag "$IMAGE"
+      - name: build podman image
+        env: 
+          RELEASE_COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          podman build\
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"\
+            --label "org.opencontainers.image.version=$VERIOSN"\
+            --label "org.opencontainers.image.revision=$RELEASE_COMMIT"\
+            --tag "$IMAGE"
 
-    - name: Save image and checksum
-      run: |
-        podman save --format docker-archive --output calculator-image.tar "$IMAGE"
-        sha256sum calculator-source.zip calculator-image.tar > SHA256SUMS
+      - name: Save image and checksum
+        run: |
+          podman save --format docker-archive --output calculator-image.tar "$IMAGE"
+          sha256sum calculator-source.zip calculator-image.tar > SHA256SUMS
