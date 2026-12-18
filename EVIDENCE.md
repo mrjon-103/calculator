@@ -120,22 +120,22 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 - Native normal/mixed runs: in evidence/
 - Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Input/output transfer: see README.md
+- Mixed-run interpretation: mixed runs showed that a zero in dividion was showing as a non error, this has now been fixed
+- Python version and Docker environment: i used python 11 and podman latest veriosn
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: data/ci test.png  hash: 3a0da204760844fd4aa222198c5b968adb7b0037  both release.yml and deployment.yml used
+- Test gate, image build and smoke-test outcomes: ci uses check.sh and smoketest.sh
+- Smoke fixture and expected-output check: smoketest uses the expected outcomes from data/
+- Failure handling: a failed test outputs a exit code 1 and fails to complete
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 3a0da204760844fd4aa222198c5b968adb7b0037 
+- Documented setup and commands tried: see README.md
+- Outcome and any limitations: only runs deployment for v.0.0.0's only
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
