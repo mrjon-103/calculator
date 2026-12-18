@@ -30,9 +30,9 @@ jobs:
           echo "Expected a version such as v.1.0.0; got: $RELEASE_VERSION"
           exit 1
         fi
-      REPO_ID="$(printf'%s' "${GITHUB_REPOSITORY,,}" | sha256sum | cut -c1-12)"  
-      echo "VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
-      echo "IMAGE=localhost/calculator-$REPO_ID:$RELEASE_VERSION" >> "$GITHUB_ENV"
+        REPO_ID="$(printf '%s' "${GITHUB_REPOSITORY,,}" | sha256sum | cut -c1-12)"  
+        echo "VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
+        echo "IMAGE=localhost/calculator-$REPO_ID:$RELEASE_VERSION" >> "$GITHUB_ENV"
     
     - name: CREATE source archive
       run: git archive --format=zip --output=calculator-source.zip HEAD
